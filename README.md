@@ -36,6 +36,14 @@
 
 [저장소와 기술 설명](https://github.com/YeongSu-Lim/Logic-Circuit-Design) · [데이터 경로 통합 RTL](https://github.com/YeongSu-Lim/Logic-Circuit-Design/blob/main/TOP.v) · [원본 시뮬레이션 검증](https://github.com/YeongSu-Lim/Logic-Circuit-Design/blob/main/docs/simulation-evidence.md) · [재현 계획](https://github.com/YeongSu-Lim/Logic-Circuit-Design/blob/main/docs/verification-plan.md)
 
+### 4. 16비트 Ladner–Fischer 가산기 | 디지털 집적회로 설계
+
+GPDK 45 nm에서 RCA16과 Ladner–Fischer 가산기(LF16)의 회로도를 설계하고, LF16은 레이아웃까지 구현했습니다. 같은 입력 패턴과 조건(0.9 V, 125 °C)에서 Spectre로 캐리 전달 방식에 따른 지연을 비교했습니다.
+
+- **회로도 비교:** 관측된 최대 지연은 RCA16의 2.430 ns(`cout`)에서 LF16의 0.774 ns(`sum16`)로 68.16% 줄었습니다.
+- **배선 후 분석:** 기생성분을 반영한 LF16에서는 최대 지연이 1.310 ns로 늘고 가장 늦은 출력이 `sum14`로 바뀌었습니다. 추출 파형에서 그룹 캐리 `C13`이 늦게 도착해 `sum14`의 하강 시점을 결정하는 것을 확인했습니다.
+- **물리 검증:** 최종 레이아웃 면적 4,536.98 µm²(VDD 링 외곽 기준). PVS DRC 562개 규칙에서 위반 0건, LVS 일치. 지연은 해당 테스트벤치의 시뮬레이션 결과입니다.
+
 ## 기술 경험
 
 | 분야 | 경험 |
