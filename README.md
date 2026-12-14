@@ -4,15 +4,16 @@
 
 ## 대표 프로젝트
 
-### 1. AI 기반 보행자 후방 안전 보조 스마트 백팩
+### 1. BEEP-BEEP | AI 기반 보행자 후방 안전 보조 스마트 백팩
 
-후방 영상의 객체 탐지·추적과 TTC(Time-To-Collision) 추정으로 보행자의 접근 위험 인식을 보조하는 팀 프로젝트입니다.
+**1년간의 4인 졸업 프로젝트 · 2026.12.14 완료**  
+후방 카메라로 접근 차량과 이륜차를 추적하고, 위험 대상의 방향을 Android 앱으로 알리는 시스템입니다. Raspberry Pi 5와 Hailo-8L에서 YOLOv8s 검출 결과를 처리했습니다.
 
-- **구현:** Raspberry Pi 5 · Hailo · Python, Bounding Box 기반 TTC, 이동평균과 시간적 위험 판단
-- **본인 기여:** 접근 판단 알고리즘 개선·반복 야외 검증·논문 제1저자. 카메라 흔들림과 객체 자세 변화의 영향을 분석해 판단 기준 개선
-- **결과:** 과거 자체 시험에서 통제 영상 약 95% → 보행 환경 50% 이하 → 개선 후 야외 약 85%. 현재 코드·후속 버전의 성능 수치와는 구분
+- **본인 기여** · 작은 객체의 관측을 앞당기고, 박스 폭과 최근 0.5초의 크기 추세를 TTC 판단에 반영했습니다. 대표 위험 객체와 좌우 방향을 결정하고 야외 영상을 판독했습니다.
+- **같은 입력으로 비교** · 8대 중 3대에서 첫 위험 판정이 0.106~0.405초 빨라졌고, 4대는 동일했습니다. 나머지 1대는 개선 후에만 위험으로 판정했습니다.
+- **야외시험 8회** · 영상으로 확인한 접근 48건 중 47건에서 Pi가 위험 경고를 출력했습니다. **객체 단위 경고 재현율 97.92%**로, 앱 수신율이나 전체 정확도와는 구분합니다.
 
-[저장소](https://github.com/YeongSu-Lim/Electronics-Engineering-Capstone-Design-1) · [알고리즘과 문제 해결](https://github.com/YeongSu-Lim/Electronics-Engineering-Capstone-Design-1/blob/main/docs/algorithm.md) · [버전별 구현](https://github.com/YeongSu-Lim/Electronics-Engineering-Capstone-Design-1/blob/main/docs/versions.md) · [검증 근거와 과제](https://github.com/YeongSu-Lim/Electronics-Engineering-Capstone-Design-1/blob/main/docs/validation.md)
+[프로젝트](https://github.com/YeongSu-Lim/Electronics-Engineering-Capstone-Design-1) · [접근 판단 코드](https://github.com/YeongSu-Lim/Electronics-Engineering-Capstone-Design-1/blob/main/candidates/20261203/approach_policy.py) · [시험 결과와 한계](https://github.com/YeongSu-Lim/Electronics-Engineering-Capstone-Design-1/blob/main/docs/validation.md) · [버전별 구현](https://github.com/YeongSu-Lim/Electronics-Engineering-Capstone-Design-1/blob/main/docs/versions.md)
 
 ### 2. S32K144 MCU 기반 교육용 차량 전장 시스템
 
